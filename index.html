@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SquikMouse — Unity Assets & Tools</title>
+    <meta name="description" content="SquikMouse builds lightweight, performance-first Unity assets and tools — including Optimised Volumetric Smoke (OVS), a GPU-instanced volumetric smoke system.">
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:title" content="SquikMouse — Unity Assets & Tools">
+    <meta property="og:description" content="Lightweight, performance-first Unity assets and tools.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="volumetric_smoke.jpg">
+
+    <!-- Favicons -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" id="logo-link">
+                <img src="logo.png" alt="SquikMouse" class="logo-img" id="logo-image" onerror="this.style.display='none';">
+                <span class="logo-text">SquikMouse</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#projects" class="nav-link" id="nav-projects">Projects</a></li>
+                    <li><a href="mailto:SquikMouse@protonmail.com" class="nav-link nav-link-contact" id="contact-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Quiet Intro Section -->
+        <section class="hero" id="hero-section">
+            <h1 id="hero-title">SquikMouse</h1>
+            <p id="hero-subtitle">Lightweight, performance-first assets &amp; tools for Unity.</p>
+        </section>
+
+        <!-- Projects Grid Section -->
+        <section id="projects">
+            <h2 class="section-title" id="projects-section-title">Projects</h2>
+            <div class="projects-grid">
+
+                <!-- Project 1: Optimised Volumetric Smoke -->
+                <article class="project-card" id="project-volumetric-smoke">
+                    <div class="project-gallery">
+                        <video autoplay loop muted playsinline class="project-media is-active" id="variant-video">
+                            <source src="volumetric_smoke.mp4" type="video/mp4">
+                        </video>
+                        <img alt="Optimised Volumetric Smoke preview" class="project-media" id="variant-image">
+                        <div class="project-image-placeholder">
+                            <svg viewBox="0 0 24 24" width="28" height="28">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                            <span>Preview</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title" id="volumetric-smoke-title">Optimised Volumetric Smoke (OVS)</h3>
+                        <p class="project-description">
+                            A lightweight, GPU-instanced volumetric smoke system for Unity. Built to stay cheap on the frame budget while looking soft and natural — with ready-made colour presets you can drop straight into a scene.
+                        </p>
+
+                        <!-- Colour variant switcher -->
+                        <div class="variant-switcher" role="group" aria-label="Smoke colour presets">
+                            <button class="swatch is-active" data-type="video" data-src="volumetric_smoke.mp4" style="--swatch:#cfcfd4" aria-label="Grey smoke" title="Grey"></button>
+                            <button class="swatch" data-type="image" data-src="smoke_blue.jpg" style="--swatch:#5b6bff" aria-label="Blue smoke" title="Blue"></button>
+                            <button class="swatch" data-type="image" data-src="smoke_green.jpg" style="--swatch:#46c46a" aria-label="Green smoke" title="Green"></button>
+                            <button class="swatch" data-type="image" data-src="smoke_pink.jpg" style="--swatch:#e23ad0" aria-label="Pink smoke" title="Pink"></button>
+                            <button class="swatch swatch--perf" data-type="image" data-src="benchmark.jpg" data-fit="contain" aria-label="Performance / FPS screenshot" title="FPS / benchmark">FPS</button>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li>GPU-instanced volumetric rendering</li>
+                            <li>Lightweight &amp; performance-first</li>
+                            <li>Works in URP &amp; Built-in pipelines</li>
+                            <li>Multiple colour presets included</li>
+                            <li>Drop-in prefab, no setup required</li>
+                        </ul>
+
+                        <p class="perf-note">
+                            <strong>Performance:</strong> on the developer's RTX 3060 Ti, the Built-in Render Pipeline holds 700–800 FPS with multiple smoke instances on screen at once. The benchmark screenshot reads slightly lower because capturing it pulls focus from Unity, which throttles the frame rate while unfocused. URP naturally runs lower — realistic 3D&nbsp;URP performance depends heavily on your own renderer configuration and optimisations, so these Built-in figures are a best case rather than a guarantee.
+                        </p>
+
+                        <div class="project-actions">
+                            <span class="project-status" id="volumetric-smoke-store-btn">Asset Store — coming soon</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <span id="footer-copyright">&copy; 2026 SquikMouse</span>
+            <div class="footer-links">
+                <a href="mailto:SquikMouse@protonmail.com" class="footer-link" id="contact-footer-link">SquikMouse@protonmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Colour variant switcher: swap the gallery between the looping video and still images.
+        (function () {
+            var video = document.getElementById('variant-video');
+            var image = document.getElementById('variant-image');
+            var swatches = document.querySelectorAll('.swatch');
+
+            function activate(btn) {
+                swatches.forEach(function (s) { s.classList.remove('is-active'); });
+                btn.classList.add('is-active');
+
+                if (btn.dataset.type === 'video') {
+                    image.classList.remove('is-active');
+                    video.classList.add('is-active');
+                    if (video.paused) { video.play().catch(function () {}); }
+                } else {
+                    image.src = btn.dataset.src;
+                    image.classList.toggle('is-contain', btn.dataset.fit === 'contain');
+                    video.classList.remove('is-active');
+                    image.classList.add('is-active');
+                }
+            }
+
+            swatches.forEach(function (btn) {
+                btn.addEventListener('click', function () { activate(btn); });
+            });
+        })();
+    </script>
+
+</body>
+</html>

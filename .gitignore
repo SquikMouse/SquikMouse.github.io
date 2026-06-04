@@ -1,0 +1,20 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code / preview tooling
+.claude/
+
+# Python (used locally for image processing / preview server)
+__pycache__/
+*.pyc
+
+# Local source material — not needed by the published site
+recordings/
+SquikMouseTemp.png
